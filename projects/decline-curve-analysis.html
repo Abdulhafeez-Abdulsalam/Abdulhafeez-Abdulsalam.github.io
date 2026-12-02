@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Decline-curve analysis | Abdulhafeez Abdulsalam</title>
+  <meta name="description" content="Forecasting well production with the exponential, hyperbolic and harmonic Arps models on public North Dakota data.">
+  <link rel="canonical" href="https://abdulhafeez-abdulsalam.github.io/projects/decline-curve-analysis.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Abdulhafeez Abdulsalam">
+  <meta property="og:title" content="Decline-curve analysis">
+  <meta property="og:description" content="Forecasting well production with the exponential, hyperbolic and harmonic Arps models on public North Dakota data.">
+  <meta property="og:url" content="https://abdulhafeez-abdulsalam.github.io/projects/decline-curve-analysis.html">
+  <meta property="og:image" content="https://abdulhafeez-abdulsalam.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F3F5F4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E161B" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../index.html">A. Abdulsalam</a>
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch to dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="../index.html#work"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>All projects</a>
+      </nav>
+
+      <header class="case-head">
+        <h1>Decline-curve analysis</h1>
+        <p class="lede">Forecasting well production with the classic Arps decline models, fitted to public production data from North Dakota.</p>
+        <dl class="facts">
+          <dt>Type</dt>
+          <dd>Reservoir-engineering analysis</dd>
+          <dt>Built with</dt>
+          <dd>Python, pandas, SciPy</dd>
+          <dt>Data</dt>
+          <dd>Monthly well production published by the North Dakota Industrial Commission (NDIC)</dd>
+        </dl>
+      </header>
+
+      <figure class="case-fig">
+        <figure class="proj-fig">
+                <svg class="ill" viewBox="0 0 320 180" role="img" aria-label="Well production rate falling over time, with measured points and a fitted Arps hyperbolic decline curve and its equation.">
+                  <line class="axis" x1="24" y1="20" x2="24" y2="156"/>
+                  <line class="axis" x1="24" y1="156" x2="304" y2="156"/>
+                  <path class="line" d="M30 34 C70 96 130 128 300 144"/>
+                  <circle class="dot" cx="36" cy="44" r="3"/>
+                  <circle class="dot" cx="50" cy="64" r="3"/>
+                  <circle class="dot" cx="66" cy="76" r="3"/>
+                  <circle class="dot" cx="86" cy="94" r="3"/>
+                  <circle class="dot" cx="108" cy="104" r="3"/>
+                  <circle class="dot" cx="134" cy="118" r="3"/>
+                  <circle class="dot" cx="166" cy="124" r="3"/>
+                  <circle class="dot" cx="200" cy="133" r="3"/>
+                  <circle class="dot" cx="240" cy="136" r="3"/>
+                  <circle class="dot" cx="280" cy="143" r="3"/>
+                  <text class="strong" x="140" y="56">q = qᵢ / (1 + b·Dᵢ·t)^(1/b)</text>
+                  <text x="140" y="76">Arps hyperbolic fit</text>
+                </svg>
+              </figure>
+        <figcaption>Illustration: measured rates with a fitted hyperbolic decline curve.</figcaption>
+      </figure>
+
+      <article class="case-body">
+<h2>Data</h2>
+<p>The NDIC dataset covers about 17,756 wells with monthly oil, gas and water production. I studied two wells in detail: production from mid-2015 to 2018 was used to fit the models, and 2019 was held back to test the forecasts.</p>
+<h2>The three Arps models</h2>
+<p><strong>Exponential</strong> decline assumes a constant percentage drop in rate.</p>
+<p class="eq">q(t) = qᵢ · e<sup>−D·t</sup></p>
+<p><strong>Hyperbolic</strong> decline lets the decline rate slow over time, with an exponent b between 0 and 1. It suits wells whose decline is not constant.</p>
+<p class="eq">q(t) = qᵢ / (1 + b·D·t)<sup>1/b</sup></p>
+<p><strong>Harmonic</strong> decline is the hyperbolic case with b = 1, for slow, steady decline.</p>
+<p class="eq">q(t) = qᵢ / (1 + D·t)</p>
+<h2>Method and results</h2>
+<p>Each model was fitted with SciPy's <code>curve_fit</code> and scored against the 2019 production with root-mean-square error (RMSE). The hyperbolic fit reached an RMSE of about 102 on the first well and 81 on the second.</p>
+<h2>Background</h2>
+<p>This analysis builds on my final-year dissertation at Bayero University Kano, which compared decline-curve models for estimating reserves and forecasting production.</p>
+        <div class="case-links">
+          <a class="btn btn-quiet" href="https://github.com/Abdulhafeez-Abdulsalam/Decline-Curve-Analysis">View the code on GitHub</a>
+        </div>
+      </article>
+
+      <nav class="case-nav" aria-label="More projects">
+        <a class="prev" href="production-forecasting.html"><span class="dir">Previous project</span><span class="t">Production forecasting with ML and deep learning</span></a>
+        <a class="next" href="../index.html#contact"><span class="dir">Next</span><span class="t">Get in touch</span></a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><p>© 2026 Abdulhafeez Abdulsalam. <a href="../index.html#contact">Get in touch</a>.</p></div>
+  </footer>
+
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>

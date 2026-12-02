@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Production forecasting with ML and deep learning | Abdulhafeez Abdulsalam</title>
+  <meta name="description" content="Code behind an SPE paper comparing decision trees, random forests, RNNs and LSTMs for forecasting oil, gas and water production.">
+  <link rel="canonical" href="https://abdulhafeez-abdulsalam.github.io/projects/production-forecasting.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Abdulhafeez Abdulsalam">
+  <meta property="og:title" content="Production forecasting with ML and deep learning">
+  <meta property="og:description" content="Code behind an SPE paper comparing decision trees, random forests, RNNs and LSTMs for forecasting oil, gas and water production.">
+  <meta property="og:url" content="https://abdulhafeez-abdulsalam.github.io/projects/production-forecasting.html">
+  <meta property="og:image" content="https://abdulhafeez-abdulsalam.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F3F5F4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E161B" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../index.html">A. Abdulsalam</a>
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch to dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="../index.html#work"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>All projects</a>
+      </nav>
+
+      <header class="case-head">
+        <h1>Production forecasting with ML and deep learning</h1>
+        <p class="lede">The code behind my 2025 SPE paper, which compares machine-learning and deep-learning models for forecasting oil, gas and water production.</p>
+        <dl class="facts">
+          <dt>Type</dt>
+          <dd>Research code for an SPE paper</dd>
+          <dt>Built with</dt>
+          <dd>Python, pandas, scikit-learn, Keras</dd>
+          <dt>Data</dt>
+          <dd>DSEATS 2024 training dataset of well production records</dd>
+        </dl>
+      </header>
+
+      <figure class="case-fig">
+        <figure class="proj-fig">
+                <svg class="ill" viewBox="0 0 320 180" role="img" aria-label="Production chart: measured rates decline over time, then two forecast lines continue them, one from a machine-learning model and one from a deep-learning model.">
+                  <line class="axis" x1="24" y1="20" x2="24" y2="156"/>
+                  <line class="axis" x1="24" y1="156" x2="304" y2="156"/>
+                  <line class="grid dash" x1="186" y1="20" x2="186" y2="156"/>
+                  <text x="30" y="30">Oil rate</text>
+                  <text x="194" y="30">Forecast</text>
+                  <circle class="dot" cx="36" cy="48" r="3"/>
+                  <circle class="dot" cx="52" cy="58" r="3"/>
+                  <circle class="dot" cx="68" cy="62" r="3"/>
+                  <circle class="dot" cx="84" cy="74" r="3"/>
+                  <circle class="dot" cx="100" cy="78" r="3"/>
+                  <circle class="dot" cx="116" cy="88" r="3"/>
+                  <circle class="dot" cx="132" cy="90" r="3"/>
+                  <circle class="dot" cx="148" cy="99" r="3"/>
+                  <circle class="dot" cx="164" cy="102" r="3"/>
+                  <circle class="dot" cx="180" cy="108" r="3"/>
+                  <path class="line dash" d="M180 108 C220 118 250 126 296 132"/>
+                  <path class="ink" d="M180 108 C220 114 250 118 296 120"/>
+                  <text class="strong" x="262" y="112">DL</text>
+                  <text x="262" y="148">ML</text>
+                </svg>
+              </figure>
+        <figcaption>Illustration: measured production rates followed by two model forecasts.</figcaption>
+      </figure>
+
+      <article class="case-body">
+<h2>The question</h2>
+<p>Decline curves work well for steady wells, but real production is noisy and shaped by many operating factors. We tested whether data-driven models can forecast oil, gas and water rates reliably, and which kind of model works best.</p>
+<h2>Models</h2>
+<ul>
+  <li><strong>Decision tree and random forest</strong> regressors, trained on 75% of the data and tested on the remaining 25%.</li>
+  <li><strong>Recurrent neural network (RNN) and long short-term memory (LSTM)</strong> networks, which learn from the sequence of past production.</li>
+</ul>
+<h2>Results</h2>
+<div class="metrics">
+  <div><strong>0.89–0.91</strong><span>Decision tree R²</span></div>
+  <div><strong>0.94–0.95</strong><span>Random forest R²</span></div>
+  <div><strong>0.93–0.95</strong><span>RNN R²</span></div>
+  <div><strong>0.95</strong><span>LSTM R²</span></div>
+</div>
+<p class="note">R² on held-out data across oil, gas and water, taken from the notebooks in the repository. The paper has the full comparison.</p>
+<h2>The paper</h2>
+<p>Muhammad, S. I., Makwashi, N., <strong>Abdulsalam, A.</strong>, Tijjani, I. I. (2025). <em>Data-Driven Approach in Reservoir Production Forecast: Comparison of Machine Learning and Deep Learning.</em> SPE Nigeria Annual International Conference and Exhibition, Lagos. SPE-228783-MS.</p>
+        <div class="case-links">
+          <a class="btn btn-quiet" href="https://github.com/Abdulhafeez-Abdulsalam/ML-DL-Production-Forecasting">View the code on GitHub</a>
+          <a class="btn btn-quiet" href="https://doi.org/10.2118/228783-MS">Read the paper</a>
+        </div>
+      </article>
+
+      <nav class="case-nav" aria-label="More projects">
+        <a class="prev" href="pipeline-leak-detection.html"><span class="dir">Previous project</span><span class="t">Pipeline leak detection</span></a>
+        <a class="next" href="decline-curve-analysis.html"><span class="dir">Next project</span><span class="t">Decline-curve analysis</span></a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><p>© 2026 Abdulhafeez Abdulsalam. <a href="../index.html#contact">Get in touch</a>.</p></div>
+  </footer>
+
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pipeline leak detection | Abdulhafeez Abdulsalam</title>
+  <meta name="description" content="A YOLO11 computer-vision model that spots gas and water leaks in pipeline images, reaching 0.92 mAP@50 on validation data.">
+  <link rel="canonical" href="https://abdulhafeez-abdulsalam.github.io/projects/pipeline-leak-detection.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Abdulhafeez Abdulsalam">
+  <meta property="og:title" content="Pipeline leak detection">
+  <meta property="og:description" content="A YOLO11 computer-vision model that spots gas and water leaks in pipeline images, reaching 0.92 mAP@50 on validation data.">
+  <meta property="og:url" content="https://abdulhafeez-abdulsalam.github.io/projects/pipeline-leak-detection.html">
+  <meta property="og:image" content="https://abdulhafeez-abdulsalam.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F3F5F4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E161B" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../index.html">A. Abdulsalam</a>
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch to dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="../index.html#work"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>All projects</a>
+      </nav>
+
+      <header class="case-head">
+        <h1>Pipeline leak detection</h1>
+        <p class="lede">A computer-vision model that spots gas and water leaks in images of pipelines, so a leak can be flagged and acted on quickly.</p>
+        <dl class="facts">
+          <dt>Type</dt>
+          <dd>Deep-learning project and SPE paper</dd>
+          <dt>Built with</dt>
+          <dd>Python, Ultralytics YOLO11, Google Colab</dd>
+          <dt>Model</dt>
+          <dd>YOLO11n (the nano version), fine-tuned for leaks</dd>
+        </dl>
+      </header>
+
+      <figure class="case-fig">
+        <figure class="proj-fig">
+                <svg class="ill" viewBox="0 0 320 180" role="img" aria-label="A pipeline with gas escaping from a crack, surrounded by a detection box labelled leak 0.94, as a vision model would mark it.">
+                  <rect class="pipe" x="0" y="96" width="320" height="34"/>
+                  <rect class="flange" x="60" y="90" width="10" height="46"/>
+                  <rect class="flange" x="250" y="90" width="10" height="46"/>
+                  <circle class="gas" cx="172" cy="86" r="7"/>
+                  <circle class="gas" cx="160" cy="72" r="9"/>
+                  <circle class="gas" cx="178" cy="62" r="8"/>
+                  <circle class="gas" cx="166" cy="52" r="11"/>
+                  <circle class="gas" cx="184" cy="44" r="7"/>
+                  <rect class="alert" x="138" y="30" width="68" height="70" rx="2"/>
+                  <rect class="alert-fill" x="138" y="12" width="74" height="18" rx="2"/>
+                  <text class="tag" x="144" y="25">leak 0.94</text>
+                </svg>
+              </figure>
+        <figcaption>Illustration: a detection box around a gas leak, the way the model marks one.</figcaption>
+      </figure>
+
+      <article class="case-body">
+<h2>The problem</h2>
+<p>Leaks waste product, harm the environment and can be dangerous. Inspecting long pipelines by eye is slow, so a model that recognises a leak in a camera image helps teams find problems sooner.</p>
+<h2>Approach</h2>
+<p>I fine-tuned the smallest YOLO11 model, YOLO11n, on a labelled set of pipeline-leak images. Training ran for 100 epochs at 640-pixel resolution on a Colab GPU and took about 2.2 hours.</p>
+<h2>Results</h2>
+<div class="metrics">
+  <div><strong>0.92</strong><span>Precision</span></div>
+  <div><strong>0.89</strong><span>Recall</span></div>
+  <div><strong>0.92</strong><span>mAP@50</span></div>
+  <div><strong>0.82</strong><span>mAP@50–95</span></div>
+</div>
+<p class="note">Measured on 49 validation images after training. The finished model is 5.5 MB and took about 3 ms per image on the training GPU, which makes real-time camera monitoring practical.</p>
+<h2>The paper</h2>
+<p>This work is part of an SPE paper that pairs the detector with generative AI to automate the response once a leak is found: Muhammad, S. I., Makwashi, N., Tijjani, I. I., <strong>Abdulsalam, A.</strong>, Muhammad, A. A. (2026). <em>Real-Time Pipeline Leak Detection Using YOLO Model with Generative AI for Intelligent Response Automation.</em> SPE Nigeria Annual International Conference and Exhibition. SPE-234818-MS.</p>
+        <div class="case-links">
+          <a class="btn btn-quiet" href="https://github.com/Abdulhafeez-Abdulsalam/Gas-and-Water-Pipeline-Leak-Detection">View the code on GitHub</a>
+          <a class="btn btn-quiet" href="https://doi.org/10.2118/234818-MS">Read the paper</a>
+        </div>
+      </article>
+
+      <nav class="case-nav" aria-label="More projects">
+        <a class="prev" href="generator-failure-prediction.html"><span class="dir">Previous project</span><span class="t">Gas-fired generator failure prediction</span></a>
+        <a class="next" href="production-forecasting.html"><span class="dir">Next project</span><span class="t">Production forecasting with ML and deep learning</span></a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><p>© 2026 Abdulhafeez Abdulsalam. <a href="../index.html#contact">Get in touch</a>.</p></div>
+  </footer>
+
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>

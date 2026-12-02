@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Predictive maintenance platform | Abdulhafeez Abdulsalam</title>
+  <meta name="description" content="A web platform that helps an energy company spot equipment that is about to fail and organise the maintenance to fix it, across oil and gas, gas-to-power and solar.">
+  <link rel="canonical" href="https://abdulhafeez-abdulsalam.github.io/projects/predictive-maintenance-platform.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Abdulhafeez Abdulsalam">
+  <meta property="og:title" content="Predictive maintenance platform">
+  <meta property="og:description" content="A web platform that helps an energy company spot equipment that is about to fail and organise the maintenance to fix it, across oil and gas, gas-to-power and solar.">
+  <meta property="og:url" content="https://abdulhafeez-abdulsalam.github.io/projects/predictive-maintenance-platform.html">
+  <meta property="og:image" content="https://abdulhafeez-abdulsalam.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F3F5F4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E161B" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../index.html">A. Abdulsalam</a>
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch to dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="../index.html#work"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>All projects</a>
+      </nav>
+
+      <header class="case-head">
+        <h1>Predictive maintenance platform</h1>
+        <p class="lede">A web platform that helps an energy company spot equipment that is about to fail, before it fails, and organise the maintenance to fix it, across oil and gas, gas-to-power and solar.</p>
+        <dl class="facts">
+          <dt>Type</dt>
+          <dd>Web application, personal project</dd>
+          <dt>Built with</dt>
+          <dd>TypeScript, React, TanStack Router and Query, Zustand, Zod, MapLibre; a TypeScript server with SQLite</dd>
+          <dt>Status</dt>
+          <dd>Five build phases complete. Runs on simulated data in the browser, or against its own server.</dd>
+        </dl>
+      </header>
+
+      <figure class="case-fig">
+        <figure class="proj-fig">
+                <picture>
+                  <source type="image/webp" srcset="../images/pdm-640.webp 640w, ../images/pdm-1200.webp 1200w" sizes="(min-width: 60rem) 56rem, calc(100vw - 2rem)">
+                  <img src="../images/pdm-1200.jpg" width="1200" height="675" decoding="async"
+                       alt="Screenshot of the predictive maintenance platform's Command Center: health, availability and likely-failure scores across the top, a ranked list of at-risk generators and pumps with failure probabilities, and a daily briefing of new predictions.">
+                </picture>
+              </figure>
+        <figcaption>The Command Center, running on the platform's built-in demo data.</figcaption>
+      </figure>
+
+      <article class="case-body">
+<h2>What it's for</h2>
+<p>Energy operators run many kinds of equipment across many sites. A failure that isn't caught early means lost production, unplanned repair costs and safety risk. The platform brings predictions, alarms and maintenance work into one place, so each person sees what needs attention and can act on it.</p>
+<h2>What it does</h2>
+<ul>
+  <li>Ranks assets by predicted failure risk, with the failure mode, probability and time window, and learns from feedback on each prediction.</li>
+  <li>Runs the full work-order lifecycle on a Kanban board and closes jobs out with ISO 14224 failure codes.</li>
+  <li>Gives field technicians phone-friendly screens with safety-gated checklists that keep typed work when the connection drops.</li>
+  <li>Covers reliability engineering: KPIs, Weibull analysis, a risk matrix, FMEA and root-cause analysis.</li>
+  <li>Shows condition-monitoring views such as vibration spectra, waterfall and orbit plots, plus a 2D digital twin with replay.</li>
+  <li>Includes PM programmes, spares, HSE and compliance, energy and ESG, financials, reports and shift handover.</li>
+  <li>Has an AI copilot, a command palette and a home page tailored to each role.</li>
+</ul>
+<h2>How it's built</h2>
+<p>A TypeScript monorepo. The web app uses React with TanStack Router and Query, Zustand for state, Zod for shared data contracts and MapLibre for maps. It can run entirely in the browser on simulated data, or against a TypeScript server that streams live values, checks each person's role on every request and keeps their actions in SQLite so they survive a restart. Every screen is built to fit a phone.</p>
+        <div class="case-links">
+          <a class="btn btn-quiet" href="https://github.com/Abdulhafeez-Abdulsalam/PdM">View the code on GitHub</a>
+        </div>
+      </article>
+
+      <nav class="case-nav" aria-label="More projects">
+        <a class="prev" href="../index.html#work"><span class="dir">Back to</span><span class="t">All projects</span></a>
+        <a class="next" href="generator-failure-prediction.html"><span class="dir">Next project</span><span class="t">Gas-fired generator failure prediction</span></a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><p>© 2026 Abdulhafeez Abdulsalam. <a href="../index.html#contact">Get in touch</a>.</p></div>
+  </footer>
+
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gas-fired generator failure prediction | Abdulhafeez Abdulsalam</title>
+  <meta name="description" content="An early-warning system that turns a gas-fired generator&#x27;s operating logs into a health score and maintenance alerts.">
+  <link rel="canonical" href="https://abdulhafeez-abdulsalam.github.io/projects/generator-failure-prediction.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Abdulhafeez Abdulsalam">
+  <meta property="og:title" content="Gas-fired generator failure prediction">
+  <meta property="og:description" content="An early-warning system that turns a gas-fired generator&#x27;s operating logs into a health score and maintenance alerts.">
+  <meta property="og:url" content="https://abdulhafeez-abdulsalam.github.io/projects/generator-failure-prediction.html">
+  <meta property="og:image" content="https://abdulhafeez-abdulsalam.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F3F5F4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E161B" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../index.html">A. Abdulsalam</a>
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch to dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="../index.html#work"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>All projects</a>
+      </nav>
+
+      <header class="case-head">
+        <h1>Gas-fired generator failure prediction</h1>
+        <p class="lede">An early-warning system for a gas-fired generator in a power plant. It turns raw operating logs into a single health score and raises maintenance alerts before a failure.</p>
+        <dl class="facts">
+          <dt>Type</dt>
+          <dd>Data-science project</dd>
+          <dt>Built with</dt>
+          <dd>Python, pandas, scikit-learn, Plotly, Streamlit</dd>
+          <dt>Data</dt>
+          <dd>Hourly operating logs from a gas-fired generator set</dd>
+        </dl>
+      </header>
+
+      <figure class="case-fig">
+        <figure class="proj-fig">
+                <svg class="ill" viewBox="0 0 320 180" role="img" aria-label="Bar chart of a generator's daily failure risk: low and steady for most days, then rising sharply over the last three days, which are flagged in red.">
+                  <line class="grid" x1="20" y1="150" x2="300" y2="150"/>
+                  <line class="grid" x1="20" y1="100" x2="300" y2="100"/>
+                  <line class="grid" x1="20" y1="50" x2="300" y2="50"/>
+                  <text x="20" y="30">Failure risk by day</text>
+                  <rect class="bar" x="26" y="132" width="16" height="18"/>
+                  <rect class="bar" x="52" y="128" width="16" height="22"/>
+                  <rect class="bar" x="78" y="134" width="16" height="16"/>
+                  <rect class="bar" x="104" y="126" width="16" height="24"/>
+                  <rect class="bar" x="130" y="122" width="16" height="28"/>
+                  <rect class="bar" x="156" y="118" width="16" height="32"/>
+                  <rect class="bar" x="182" y="110" width="16" height="40"/>
+                  <rect class="alert-fill" x="208" y="92" width="16" height="58"/>
+                  <rect class="alert-fill" x="234" y="72" width="16" height="78"/>
+                  <rect class="alert-fill" x="260" y="52" width="16" height="98"/>
+                  <text class="strong" x="206" y="44">Service now</text>
+                </svg>
+              </figure>
+        <figcaption>Illustration: failure risk rising over the days before a maintenance alert.</figcaption>
+      </figure>
+
+      <article class="case-body">
+<h2>The problem</h2>
+<p>A generator set logs dozens of readings every hour, from cooling-water and exhaust temperatures to engine speed and power output. Trouble usually shows up as slow drifts across several of these at once, which are easy to miss when each reading is watched on its own.</p>
+<h2>Approach</h2>
+<ul>
+  <li>Cleaned and merged the logs, then engineered features that describe the engine's condition: temperature rise across the cooling circuit, cooling efficiency, exhaust stress, speed stability, power error and thermal drift.</li>
+  <li>Scaled the key readings and combined them into one Health Index between 0 and 1, smoothed over 24 hours.</li>
+  <li>Used an Isolation Forest (200 trees, expecting about 5% unusual hours) to flag anomalies.</li>
+  <li>Combined the two into four alert levels, below.</li>
+</ul>
+<h2>Alert levels</h2>
+<ul>
+  <li><strong>Normal:</strong> health index above 0.7.</li>
+  <li><strong>Watch:</strong> health index between 0.5 and 0.7.</li>
+  <li><strong>Warning:</strong> health index at or below 0.5, with at least 3 anomalies in the last 24 hours.</li>
+  <li><strong>Critical:</strong> health index at or below 0.4, with at least 5 anomalies in the last 24 hours.</li>
+</ul>
+<h2>Dashboard</h2>
+<p>A Streamlit dashboard shows the current health index, alert level, anomalies in the last 24 hours and running hours. A chart plots the health index against running hours with healthy, warning and critical bands, and a table lists recent anomalies. Operators can adjust the alert threshold from the sidebar.</p>
+        <div class="case-links">
+          <a class="btn btn-quiet" href="https://github.com/Abdulhafeez-Abdulsalam/Predictive-Maintenance-of-Gas-Fired-Genset">View the code on GitHub</a>
+        </div>
+      </article>
+
+      <nav class="case-nav" aria-label="More projects">
+        <a class="prev" href="predictive-maintenance-platform.html"><span class="dir">Previous project</span><span class="t">Predictive maintenance platform</span></a>
+        <a class="next" href="pipeline-leak-detection.html"><span class="dir">Next project</span><span class="t">Pipeline leak detection</span></a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><p>© 2026 Abdulhafeez Abdulsalam. <a href="../index.html#contact">Get in touch</a>.</p></div>
+  </footer>
+
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>
